@@ -1,0 +1,83 @@
+# ============================================================
+# NIFTY 50 Hybrid Forecaster — Default Configuration
+# ============================================================
+
+# --- Paths ---
+paths:
+  raw_data: "data/raw"
+  processed_data: "data/processed"
+  experiments: "experiments"
+  reports: "reports"
+  models: "models"
+
+# --- Data ---
+data:
+  start_date: "2005-01-01"
+  end_date: "2025-01-01"
+  window_size: 180            # Trading days per input window
+  num_features: 13            # OHLCV (5) + indicators (8)
+  warmup_rows: 33             # Rows dropped for indicator warm-up
+
+# --- Target Horizons (in trading days) ---
+horizons:
+  horizon_3m: 60
+  horizon_6m: 120
+  horizon_1y: 252
+
+# --- Model Architecture ---
+model:
+  architecture: "full"        # full | cnn_only | bilstm_only | transformer_only | cnn_bilstm
+  cnn_filters: 64
+  cnn_kernel_size: 3
+  lstm_hidden_size: 128
+  lstm_num_layers: 2
+  lstm_dropout: 0.2
+  transformer_heads: 4
+  transformer_layers: 2
+  transformer_ff_dim: 512
+  transformer_dropout: 0.1
+  fc_hidden: 128
+  fc_dropout: 0.3
+
+# --- Training ---
+training:
+  batch_size: 32
+  epochs: 50
+  learning_rate: 0.001
+  optimizer: "adam"
+  weight_decay: 0.0001
+  early_stopping_patience: 5
+  loss_weights:
+    weight_3m: 1.0
+    weight_6m: 0.8
+    weight_1y: 0.6
+
+# --- Walk-Forward Validation ---
+validation:
+  method: "walk_forward"
+  train_years: 10            # Rolling training window (years)
+  test_years: 1              # Test period per fold (years)
+  min_train_samples: 500     # Minimum training samples per fold
+
+# --- Ablation ---
+ablation:
+  architectures:
+    - "cnn_only"
+    - "bilstm_only"
+    - "transformer_only"
+    - "cnn_bilstm"
+    - "full"
+
+# --- Leakage Alert ---
+leakage:
+  max_directional_accuracy: 0.65  # Flag if any horizon exceeds this
+
+# --- Logging ---
+logging:
+  level: "INFO"
+  save_model_weights: true
+  save_predictions: true
+  save_attention_maps: false
+
+# --- Reproducibility ---
+seed: 42

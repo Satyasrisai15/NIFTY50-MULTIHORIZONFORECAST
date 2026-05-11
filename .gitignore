@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+env.bak/
+venv.bak/
+
+# Data (Downloaded and Processed)
+data/raw/*.csv
+data/processed/*.parquet
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+
+# Models and Checkpoints
+models/*.pt
+models/*.pth
+models/*.bin
+!models/.gitkeep
+
+# Reports and Experiments
+reports/*.csv
+reports/*.md
+reports/*.png
+experiments/
+!reports/.gitkeep
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
